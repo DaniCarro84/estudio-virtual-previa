@@ -1,29 +1,86 @@
 'use strict';
 const one = (selector, root = document) => root.querySelector(selector);
-const menu = one('#nav');
-const toggle = one('#toggle');
-function closeMenu(focus = false) {
-  menu.classList.remove('open');
-  toggle.setAttribute('aria-expanded','false');
-  if (focus) toggle.focus();
+const menu = one('#grve-hidden-menu');
+const toggle = one('a[href="#grve-hidden-menu"]');
+const closeButton = one('.grve-close-btn', menu);
+let isOpen = false;
+function menuState() {
+  const open = menu.classList.contains('open');
+  if (open === isOpen) return;
+  isOpen = open;
+  menu.inert = !open;
+  toggle.setAttribute('aria-expanded', String(open));
+  if (open) {
+    const focusMenu = () => {
+      if (!isOpen || menu.contains(document.activeElement)) return;
+      const link = one('a',menu);
+      if (getComputedStyle(link).visibility==='visible') link.focus({preventScroll:true});
+      else requestAnimationFrame(focusMenu);
+    };
+    requestAnimationFrame(focusMenu);
+  }
+  else toggle.focus({preventScroll:true});
 }
-toggle.addEventListener('click', () => {
-  if (menu.classList.contains('open')) return closeMenu(true);
-  menu.classList.add('open');
-  toggle.setAttribute('aria-expanded','true');
-  one('a',menu).focus();
-});
+menu.inert = true;
+new MutationObserver(menuState).observe(menu,{attributes:true,attributeFilter:['class']});
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape' && menu.classList.contains('open')) closeMenu(true);
+  if (e.target.closest('[role=button]') && (e.key==='Enter'||e.key===' ')) {
+    e.preventDefault();
+    e.target.closest('[role=button]').click();
+  }
+  if (!isOpen) return;
+  if (e.key==='Escape') {
+    e.preventDefault();
+    closeButton.click();
+  }
+  if (e.key==='Tab') {
+    const links = [...menu.querySelectorAll('[role=button],a[href]')].filter(el=>el.getClientRects().length);
+    if (!links.length) return;
+    const pos = links.indexOf(document.activeElement);
+    e.preventDefault();
+    links[(pos+(e.shiftKey?-1:1)+links.length)%links.length].focus();
+  }
 });
-for (const event of ['focusin','click']) {
-  document.addEventListener(event, e => {
-    if (!menu.contains(e.target) && !toggle.contains(e.target)) closeMenu();
-  });
+for (const tab of document.querySelectorAll('.grve-tab-link')) {
+  new MutationObserver(()=>tab.setAttribute('aria-expanded',String(tab.classList.contains('active'))))
+    .observe(tab,{attributes:true,attributeFilter:['class']});
 }
-menu.addEventListener('click', e => { if (e.target.closest('a')) closeMenu(); });
-matchMedia('(max-width:1050px)').addEventListener('change', () => closeMenu());
-document.documentElement.classList.add('js');
+for(const btn of document.querySelectorAll('.grve-modal-popup')) {
+  btn.addEventListener('click',()=>setTimeout(()=>{
+    const close = one('.mfp-close');
+    if(close) { close.setAttribute('aria-label','Cerrar'); close.focus({preventScroll:true}); }
+  },400));
+}
+
+// El teléfono conserva su posición salvo cuando tapa el texto o los controles.
+const phone = one('.fijo-movil');
+if (phone) {
+  const regions = [...document.querySelectorAll('#grve-content p, #grve-content form, #grve-content .grve-tab-link, #grve-content .photo, #grve-content video, #grve-content .ev-player, #grve-footer .grve-text')];
+  let pending = false;
+  function checkOverlap() {
+    pending = false;
+    const rect = phone.getBoundingClientRect();
+    if (!rect.width) return;
+    const overlaps = r => r.width && r.top < rect.bottom && r.bottom > rect.top && r.left < rect.right && r.right > rect.left;
+    const covered = regions.some(el => {
+      if (!overlaps(el.getBoundingClientRect())) return false;
+      if (el.tagName !== 'P') return true;
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      return Array.from(range.getClientRects()).some(overlaps);
+    });
+    phone.classList.toggle('ev-solapa', covered);
+  }
+  function updatePhone() {
+    if (!pending) requestAnimationFrame(checkOverlap);
+    pending = true;
+  }
+  for(const name of ['scroll','resize','load']) window.addEventListener(name,updatePhone,{passive:true});
+  new ResizeObserver(updatePhone).observe(one('#grve-content'));
+  updatePhone();
+}
+
+
 const gallery = [...document.querySelectorAll('.photo')];
 const viewer = one('#viewer');
 if (viewer && typeof viewer.showModal === 'function') {
@@ -45,11 +102,6 @@ if (viewer && typeof viewer.showModal === 'function') {
   viewer.addEventListener('keydown', e => {
     if (e.key === 'ArrowLeft') show(index-1);
     if (e.key === 'ArrowRight') show(index+1);
-  });
-}
-for (const video of document.querySelectorAll('video')) {
-  video.addEventListener('play', () => {
-    video.closest('figure').querySelector('.fallback').hidden = false;
   });
 }
 for (const button of document.querySelectorAll('button[data-video]')) {
@@ -75,5 +127,5 @@ for (const form of document.querySelectorAll('form')) {
     result.focus({preventScroll:true});
     result.scrollIntoView({block:'center'});
   });
-  one('button[type=submit]',form).disabled=false;
+  one('[type=submit]',form).disabled=false;
 }
