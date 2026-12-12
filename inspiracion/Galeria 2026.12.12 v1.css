@@ -1,0 +1,52 @@
+/* Solo Galería. Se conserva la cabecera de las fichas del tema. */
+#grve-page-title .ev-portada, #grve-page-title .ev-portada::after {
+  position:absolute; inset:0; overflow:hidden; pointer-events:none;
+}
+#grve-page-title .ev-portada img {width:100%;height:100%;object-fit:cover;object-position:center 55%;display:block}
+#grve-page-title .ev-portada::after {content:"";background:rgba(15,13,12,.32)}
+#grve-page-title .grve-wrapper {z-index:1;position:relative}
+#grve-content .ev-selection {padding-block:46px 76px}
+#grve-content .ev-filters {display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 26px;margin:0 auto 34px}
+#grve-content .ev-filters[hidden],#ev-obras li[hidden] {display:none!important}
+#grve-body .ev-filters button {color:#0a112e;background:none;border:0;border-bottom:2px solid transparent;border-radius:0;margin:0;padding:10px 0;cursor:pointer;font:600 14px/1.35 Raleway,sans-serif}
+#grve-body .ev-filters button:hover,#grve-body .ev-filters button[aria-pressed=true] {border-color:#195edf;color:#195edf}
+#grve-body #ev-obras {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:38px 26px;list-style:none;padding:0;margin:0}
+#grve-body #ev-obras li {margin:0;padding:0;list-style:none}
+#ev-obras .ev-work {display:block;text-decoration:none}
+.ev-frame {position:relative;display:block;aspect-ratio:1.55;overflow:hidden;background:#f4f4f4}
+#ev-obras .ev-frame img {display:block;width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
+#ev-obras .ev-work:is(:hover,:focus-visible) img {transform:scale(1.035)}
+.ev-zoom {display:grid;place-items:center;position:absolute;right:12px;bottom:12px;width:32px;height:32px;border-radius:50%;background:#fff;color:#0a112e;font:400 23px/1 Arial,sans-serif;box-shadow:0 1px 5px #0002}
+#ev-obras .ev-type {display:block;margin:18px 0 5px;color:#1754c9;font:700 11px/1.4 Raleway,sans-serif;letter-spacing:1.6px;text-transform:uppercase}
+#ev-obras .ev-name {display:block;color:#0a112e;font:700 21px/1.22 Raleway,sans-serif}
+#ev-obras a:is(:hover,:focus-visible) .ev-name {color:#195edf}
+.ev-end {margin-top:54px;padding-top:36px;border-top:1px solid #e6e6e6;display:flex;gap:26px;align-items:center;justify-content:center;flex-wrap:wrap}
+.ev-end a:first-child {font:600 16px/1.4 Raleway,sans-serif;color:#195edf;text-decoration:underline;text-underline-offset:4px}
+.ev-reading {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#ev-lightbox {position:fixed;inset:0;background:#fff;margin:auto;padding:0;max-height:96dvh;max-width:96vw;width:1040px;overflow:auto;border:0;color:#0a112e;text-align:center}
+#ev-lightbox::backdrop {background:#080b18dc}
+#ev-lightbox .ev-full {height:min(62dvh,600px);display:grid;place-items:center;background:#10121b;overflow:hidden}
+#ev-lightbox img {display:block;width:100%;height:100%;min-height:0;object-fit:contain}
+#ev-lightbox button {display:grid;place-items:center;cursor:pointer;color:#0a112e;background:#fff;border:1px solid #d5d9de;width:42px;height:42px;font:400 26px/1 Arial!important;letter-spacing:0!important;padding:0!important;border-radius:50%}
+#ev-lightbox button:hover {color:white;background:#195edf}
+#ev-lightbox .ev-close {position:absolute;right:12px;top:12px;z-index:1}
+#ev-lightbox .ev-nav {display:flex;justify-content:center;gap:15px;align-items:center;margin:14px auto}
+#ev-lightbox .ev-info {padding:0 18px 22px}
+#ev-lightbox h2 {margin:0 0 6px;font:700 24px/1.2 Raleway,sans-serif;color:#0a112e;letter-spacing:0;text-transform:none}
+#ev-lightbox p {margin:0 auto 6px;font:400 17px/1.4 'Hind Siliguri',sans-serif;color:#373e52}
+#ev-service {font-weight:600;color:#195edf;text-decoration:underline}
+body:has(#ev-lightbox[open]) {overflow:hidden}
+@media(max-width:960px) {
+  #grve-body #ev-obras {grid-template-columns:repeat(2,minmax(0,1fr))}
+  #grve-content .ev-selection {padding-block:30px 52px}
+}
+@media(max-width:640px) {
+  #grve-body #ev-obras {grid-template-columns:minmax(0,1fr);row-gap:30px}
+  #grve-content .ev-filters {gap:4px 17px;margin-bottom:24px}
+  #grve-body .ev-filters button {font-size:13px}
+  #grve-page-title,#grve-page-title .grve-wrapper {height:29vh!important;min-height:190px!important}
+  #ev-lightbox .ev-full {height:clamp(195px,68vw,46dvh)}
+  #ev-lightbox h2 {font-size:20px}
+  #ev-obras .ev-type {margin-top:13px}
+}
+@media(prefers-reduced-motion:reduce) {#ev-obras .ev-work:is(:hover,:focus-visible) img {transform:none}}
