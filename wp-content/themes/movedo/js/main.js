@@ -5042,7 +5042,11 @@ if( 1 == movedo_grve_main_data.device_animations ) {
 
 	$(document).ready(function(){ GRVE.documentReady.init(); });
 	$(window).smartresize(function(){ GRVE.documentResize.init(); });
-	$(window).on('load',function () { GRVE.documentLoad.init(); });
+	$(document).ready(function(){
+		if (document.readyState === 'complete') GRVE.documentLoad.init();
+		else $(window).one('load',function () { GRVE.documentLoad.init(); });
+		document.dispatchEvent(new Event('ev:tema'));
+	});
 	$(window).on('scroll', function() { GRVE.documentScroll.init(); });
 
 })(jQuery);
