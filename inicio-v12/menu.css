@@ -1,0 +1,31 @@
+@font-face{font-family:EvP;src:url(poppins-600.woff2) format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:EvP;src:url(poppins-700.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:EvH;src:url(hindsiliguri-400.woff2) format('woff2');font-weight:400;font-display:swap}
+.ev12nav,.ev12nav *{box-sizing:border-box}
+.ev12nav{background:#fff;position:relative;z-index:101;color:#09102e;font-family:EvP,Arial,sans-serif}
+.ev12nav .bar{margin:auto;max-width:1512px;width:86%;height:88px;display:flex;align-items:center;justify-content:space-between;gap:22px}
+.ev12nav .mark{display:flex;align-items:center;flex:none}
+.ev12nav img{width:181px;max-width:100%;height:auto;display:block}
+.ev12nav nav{display:flex;gap:clamp(16px,2vw,40px);align-items:center}
+.ev12nav nav a,.ev12nav button{font:600 13px/1.35 EvP,Arial,sans-serif!important;color:#09102e!important;text-decoration:none!important;letter-spacing:0;text-transform:none;white-space:nowrap;position:relative;padding:11px 0}
+.ev12nav nav a:is([aria-current],:hover){color:#144fc6!important}
+.ev12nav nav a[aria-current]:after{content:'';position:absolute;bottom:2px;left:0;right:0;height:2px;background:#1f5ce1}
+.ev12nav button{display:none;align-items:center;gap:10px;cursor:pointer;background:none;border:none}
+.ev12nav button svg{width:23px;height:24px}
+.ev12nav :focus-visible{outline:3px solid #2872d4;outline-offset:3px}
+.ev12nav nav a.contact12{border:1px solid #b1bdcf;border-radius:2px;padding:11px 17px}
+.ev12nav nav a.contact12:hover{background:#f0f6ff}
+@media(max-width:1020px){
+.ev12nav .bar{width:90%;height:70px}
+.ev12nav img{width:154px}
+.ev12nav button{display:inline-flex}
+.ev12nav nav{position:absolute;inset:100% 0 auto;background:white;box-shadow:0 12px 18px #09102e19;display:none;padding:4px 5% 16px}
+.ev12nav button[aria-expanded=true]+nav{display:block}
+.ev12nav nav a,.ev12nav nav a.contact12{display:block;white-space:normal;padding:13px 0;border:none;border-top:1px solid #dfe5ec;font-size:16px!important}
+.ev12nav nav a[aria-current]:after{display:none}}
+
+body .ev12nav .bar>button{display:none!important;color:#09102e!important;font:600 14px/1.35 EvP,Arial,sans-serif!important;letter-spacing:normal!important;text-transform:none!important;align-items:center!important;justify-content:center;gap:10px;padding:10px 0!important;margin:0!important;background:none!important;box-shadow:none!important;border:none!important;min-height:44px}
+body .ev12nav .bar>button span{font:inherit!important;letter-spacing:normal!important;text-transform:none!important;color:inherit!important}
+body .ev12nav .bar>button:after,body .ev12nav .bar>button:before{display:none!important}
+@media(max-width:1020px){body .ev12nav .bar>button{display:inline-flex!important}}
+
