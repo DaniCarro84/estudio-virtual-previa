@@ -33,7 +33,7 @@ document.querySelectorAll('[data-spin]').forEach(box=>{
    picture.src=canvas.dataset.src;await picture.decode();
    if(picture.naturalWidth!==w*cols||picture.naturalHeight!==h*Math.ceil(n/cols))throw Error();
    ready=true;draw();status.hidden=true;
-  }catch{ready=false;status.textContent='No se han cargado las vistas. Pulsa una flecha para reintentar.'}
+  }catch{ready=false;status.textContent='No se han cargado las vistas. Desliza para volver a intentarlo.'}
   finally{busy=false}
  }
  function move(v){
@@ -44,15 +44,10 @@ document.querySelectorAll('[data-spin]').forEach(box=>{
  next.onclick=()=>move(+range.value+step);
  range.addEventListener('input',draw);
  range.addEventListener('focus',load);
- turn.addEventListener('pointerdown',e=>{
-  if(!e.isPrimary||e.button!==0)return;
-  turn.setPointerCapture(e.pointerId);initial=e.clientX;origin=+range.value;turn.classList.add('active');load();
- });
- turn.addEventListener('pointermove',e=>{
-  if(!turn.hasPointerCapture(e.pointerId))return;
-  move(origin+step*Math.round((e.clientX-initial)*n/turn.clientWidth));
- });
- turn.addEventListener('lostpointercapture',()=>turn.classList.remove('active'));
+ evGesto(turn,e=>{
+  initial=e.clientX;origin=+range.value;turn.classList.add('active');load();
+ },e=>move(origin+step*Math.round((e.clientX-initial)*n/turn.clientWidth)),
+ ()=>turn.classList.remove('active'));
  turn.addEventListener('dragstart',e=>e.preventDefault());
  spins.set(box,load);
  if(!poster || box.closest('.vault')){
@@ -142,16 +137,11 @@ box.querySelectorAll('[data-look]').forEach(b=>b.onclick=()=>action(b.dataset.lo
 c.onkeydown=e=>{
  if(['ArrowRight','ArrowLeft','ArrowUp','ArrowDown','Home','+','-'].includes(e.key)){e.preventDefault();action(e.key==='Home'?'reset':e.key)}
 };
-c.onpointerdown=e=>{
- if(!e.isPrimary||e.button!==0)return;
- drag=[e.clientX,e.clientY,yaw,pitch,fov/c.clientHeight];
- c.setPointerCapture(e.pointerId);c.classList.add('hold');
-};
-c.onpointermove=e=>{
- if(!drag||!c.hasPointerCapture(e.pointerId))return;
- move(drag[2]-(e.clientX-drag[0])*drag[4],drag[3]+(e.clientY-drag[1])*drag[4]);
-};
-c.onlostpointercapture=()=>{drag=null;c.classList.remove('hold');move(yaw,pitch)};
+evGesto(c,e=>{
+ drag=[e.clientX,e.clientY,yaw,pitch,fov/c.clientHeight];c.classList.add('hold');
+},e=>move(drag[2]-(e.clientX-drag[0])*drag[4],drag[3]+(e.clientY-drag[1])*drag[4]),
+()=>{drag=null;c.classList.remove('hold');move(yaw,pitch)},
+factor=>move(yaw,pitch,fov/factor));
 const watcher=new IntersectionObserver(entries=>{
  if(entries.some(entry=>entry.isIntersecting)){watcher.disconnect();if(!req)load('points')}
 },{rootMargin:'180px'});
@@ -353,17 +343,14 @@ box.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>command(b.dataset.go)
 c.onkeydown=e=>{
  if(['ArrowRight','ArrowLeft','ArrowUp','ArrowDown','Home','+','-'].includes(e.key)){e.preventDefault();command(e.key)}
 };
-c.onpointerdown=e=>{
- if(!e.isPrimary||e.button!==0)return;
- held=[e.clientX,e.clientY,yaw,pitch];c.setPointerCapture(e.pointerId);c.classList.add('hold');
-};
-c.onpointermove=e=>{
- if(!held||!c.hasPointerCapture(e.pointerId))return;
+evGesto(c,e=>{
+ held=[e.clientX,e.clientY,yaw,pitch];c.classList.add('hold');
+},e=>{
  yaw=held[2]-(e.clientX-held[0])*250/c.clientWidth;
  pitch=held[3]+(e.clientY-held[1])*156/c.clientHeight;
  update();
-};
-c.onlostpointercapture=()=>{held=null;c.classList.remove('hold');update()};
+},()=>{held=null;c.classList.remove('hold');update()},
+factor=>{zoom*=factor;update()});
 range.addEventListener('input',update);
 async function start(){
  if(requested)return;

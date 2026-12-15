@@ -1,0 +1,15 @@
+#orbita,.compare,.compare input,#visor #corte,#page-390 .v8 .spin .turn,#page-390 .v8 .sky canvas,#page-390 .vault canvas,#page-390 input[type=range],input[type=range]{
+ touch-action:none!important;overscroll-behavior:contain;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none
+}
+.compare input{z-index:5}
+.compare :not(input){pointer-events:none}
+input[type=range]::-webkit-slider-thumb{touch-action:none}
+@media (max-width:850px), (any-pointer:coarse){
+ #visor .pad3 button[aria-label],#page-390 .v8 .pad [data-look]:not(.word),#page-390 .v8 .vault .orow+.orow,#page-390 .v8 .spin .rail button{display:none!important}
+ #visor .pad3{display:flex;gap:4px;padding:4px}
+ #visor .pad3 button:not([aria-label]){flex:1;font-size:14px;min-height:42px}
+ #page-390 .v8 .spin .rail{grid-template-columns:1fr!important}
+ #page-390 .v8 .spin .rail input,#page-390 input[type=range],#visor #corte{min-height:42px}
+ #page-390 .v8 .pad:not([hidden]){display:flex;flex-wrap:wrap;justify-content:center;gap:4px}
+ #page-390 .v8 .pad .word{flex:1;min-width:0}
+}

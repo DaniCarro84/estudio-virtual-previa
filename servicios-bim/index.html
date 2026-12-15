@@ -5,38 +5,50 @@
 <title>Servicios BIM · Modelado y modificaciones en Revit | Estudio Virtual</title>
 <meta name="description" content="Modificación de modelos Revit, CAD a BIM, levantamientos con nube de puntos y coordinación de instalaciones. Explora dos viviendas y aísla las tuberías en 3D.">
 <link rel="icon" href="../inicio-v12/estudio.svg"><link rel="preload" href="../inicio-v12/poppins-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../inicio-v12/menu.css"><link rel="stylesheet" href="../inicio-v12/inicio.css"><link rel="stylesheet" href="../bim-v2/bim.css">
-<script defer src="../inicio-v12/menu.js"></script><script defer src="../bim-v2/bim.js"></script><script defer src="../bim-v2/orbita.js"></script></head>
-<body><a class="skip" href="#inicio">Saltar al contenido</a><header class="ev12nav"><div class="bar"><a class="mark" href="../inicio-v12/"><img width="181" height="47" src="../inicio-v12/estudio.svg" alt="Estudio Virtual · Inicio"></a><button type="button" aria-expanded="false" aria-controls="ev12links"><span>Menú</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 6h22M1 12h22M1 18h22"/></svg></button><nav id="ev12links" aria-label="Navegación principal"><a href="../inicio-v12/">Inicio</a><a href="../escaner-v12/">Escáner láser</a><a href="../bim-v2/" aria-current="page">Servicios BIM</a><a href="../modelado-3d-y-realidad-virtual/">Modelado 3D</a><a href="../inspiracion/">Galería</a><a href="../contacto-cc/" class="contact12">Contacto</a></nav></div></header>
+<link rel="stylesheet" href="../inicio-v12/menu.css"><link rel="stylesheet" href="../inicio-v12/inicio.css"><link rel="stylesheet" href="../bim-v3/bim.css">
+<script defer src="../inicio-v12/menu.js"></script><script defer src="../bim-v3/bim.js"></script><link rel="stylesheet" href="../inicio-v12/tacto.css"><script defer src="../inicio-v12/gestos.js"></script><script defer src="../bim-v3/orbita.js"></script></head>
+<body><a class="skip" href="#inicio">Saltar al contenido</a><header class="ev12nav"><div class="bar"><a class="mark" href="../inicio-v12/"><img width="181" height="47" src="../inicio-v12/estudio.svg" alt="Estudio Virtual · Inicio"></a><button type="button" aria-expanded="false" aria-controls="ev12links"><span>Menú</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 6h22M1 12h22M1 18h22"/></svg></button><nav id="ev12links" aria-label="Navegación principal"><a href="../inicio-v12/">Inicio</a><a href="../escaner-v12/">Escáner láser</a><a href="../bim-v3/" aria-current="page">Servicios BIM</a><a href="../modelado-3d-y-realidad-virtual/">Modelado 3D</a><a href="../inspiracion/">Galería</a><a href="../contacto-cc/" class="contact12">Contacto</a></nav></div></header>
 <main id="inicio">
 <section class="wrap duo hero" id="vivienda">
 <div><p class="tag"><span>Estudio Virtual</span> Arquitectura e ingeniería</p>
 <h1>Servicios BIM<br>en Revit</h1>
 <p class="lead">¿Necesitas modificar un modelo, pasar planos a Revit o comprobar si una instalación cabe en obra?</p>
-<p>Trabajamos sobre el archivo de tu estudio o a partir de planos y nubes de puntos. El encargo puede ser tan concreto como desplazar las tomas de una planta tipo y actualizar los planos afectados.</p>
+<p>Gira la vivienda y aísla cada red de tuberías. En la <a href="#hospital">sala de calderas del hospital</a> puedes ver cómo se documenta una instalación existente.</p>
 <div class="actions"><a class="link12" href="#presupuesto">Pedir presupuesto <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a><a href="#soluciones">Ver 35 soluciones</a></div>
 </div>
 <figure id="visor">
 <div class="barra"><label for="casa" class="sr">Seleccionar vivienda</label><select id="casa"><option value="patios">Vivienda con patios</option><option value="vivienda">Vivienda con porche</option></select><button id="ampliar">Ampliar ↗</button></div>
-<div class="escena"><img id="portada" src="../bim-v2/patios.webp" alt="Vista axonométrica de la vivienda sin cubierta" width="1000" height="700" fetchpriority="high"><canvas id="orbita" hidden tabindex="0" aria-label="Vista 3D de la vivienda. Arrastra o usa las flechas para girar y las teclas más y menos para ampliar."></canvas></div>
+<div class="escena"><img id="portada" src="../bim-v3/patios.webp" alt="Cuatro redes de tuberías en la vivienda con patios" width="1200" height="640" fetchpriority="high"><canvas id="orbita" hidden tabindex="0" aria-label="Vista 3D de la vivienda. Arrastra o usa las flechas para girar y las teclas más y menos para ampliar."></canvas></div>
 <button id="reintento" hidden>Volver a cargar el modelo 3D</button><fieldset id="controles" disabled><legend class="sr">Controles del modelo</legend>
-<div class="modos"><button data-modo="abierta" aria-pressed="true">Sin cubierta</button><button data-modo="completa">Con cubierta</button><button data-modo="corte">Corte</button><button data-modo="redes">Tuberías</button></div>
+<div class="modos"><button data-modo="redes" aria-pressed="true">Tuberías</button><button data-modo="abierta">Sin cubierta</button><button data-modo="completa">Con cubierta</button><button data-modo="corte">Corte</button></div>
 <div id="banda" hidden><label for="corte">Altura</label><input id="corte" type="range" min="5" max="95" value="50"><output id="nivel" for="corte">50 %</output></div>
-<div id="redes" hidden><label for="sistemas">Red</label><select id="sistemas"><option value="0">Todas · 147 tramos</option><option value="3">Agua fría · 53 tramos</option><option value="4">Agua caliente · 36 tramos</option><option value="5">Saneamiento · 42 tramos</option><option value="6">Pluviales · 16 tramos</option></select></div>
+<div id="redes" hidden><label for="sistemas">Red</label><select id="sistemas"><option value="0">Todas · 147 tramos</option><option value="3">Agua fría · 53 tramos</option><option value="4">Agua caliente · 36 tramos</option><option value="5">Saneamiento · 42 tramos</option><option value="6">Pluviales · 16 tramos</option></select><div class="claves"><span>Fría</span><span>Caliente</span><span>Saneamiento</span><span>Pluviales</span></div></div>
 <div class="pad3"><button data-giro="planta">Planta</button><button data-giro="izq" aria-label="Girar a la izquierda">←</button><button data-giro="der" aria-label="Girar a la derecha">→</button><button data-giro="arriba" aria-label="Ver desde más arriba">↑</button><button data-giro="abajo" aria-label="Ver desde más abajo">↓</button><button data-giro="menos" aria-label="Alejar">−</button><button data-giro="mas" aria-label="Acercar">+</button><button id="mover" aria-pressed="false">Mover</button><button data-giro="inicio">Reiniciar</button></div>
-</fieldset><figcaption><span id="lectura" role="status">Vista de la vivienda sin cubierta.</span> Arrastra para girar. Con «Mover» puedes desplazar la vista. Modelos simplificados a partir de dos IFC del estudio, sin escala de medida.</figcaption>
+</fieldset><figcaption><span id="lectura" role="status">Redes de la vivienda con patios.</span> Arrastra para girar y separa dos dedos para ampliar. «Mover» desplaza la vista. Dos modelos IFC simplificados.</figcaption>
 </figure></section>
 <nav class="jump" aria-label="Casos BIM"><div class="wrap"><a href="#hospital">01 <span>Salas técnicas</span></a><a href="#estudios">02 <span>Estudios externos</span></a><a href="#planos">03 <span>Planos a Revit</span></a><a href="#rehabilitacion">04 <span>Scan to BIM</span></a><a href="#soluciones">05 <span>Soluciones</span></a></div></nav>
 <section id="hospital" class="dark pad">
-<div class="wrap duo"><div><p class="tag"><span>01</span> Hospital · Majadahonda</p>
-<h2>De la nube de puntos a la sala de calderas en Revit</h2>
-<p>En la sala de calderas del hospital de Majadahonda, el trabajo consistió en trasladar al modelo el recorrido de las tuberías y la posición de las llaves de corte y las válvulas a partir del escaneo.</p>
-<p>Para proyectar una reforma interesa saber por dónde discurre cada ramal, a qué altura cruza otra red y si queda espacio para maniobrar una llave o desmontar un equipo.</p>
+<div class="wrap duo">
+<div><p class="tag"><span>01</span> Hospital · Valladolid</p>
+<h2>La sala de calderas completa, de la nube de puntos a Revit</h2>
+<p>Seis calderas, dos generadores de vapor y tuberías a distintas alturas. Para intervenir en una red así, la planta por sí sola deja una pregunta abierta. ¿Qué ramal pasa por encima y cuánto espacio libre queda bajo él?</p>
+<p>A partir del escaneo láser modelamos en Revit la sala completa, desde los equipos hasta las tuberías, las derivaciones, las llaves de corte y las válvulas. Una sección por cualquier cruce permite estudiar las alturas y el espacio disponible. La sala de bombas se documentó en un modelo independiente.</p>
 <a class="more" href="#presupuesto" data-choice="sala">Consultar una sala técnica <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a></div>
-<div class="spec"><h3>Qué conviene pedir en un levantamiento de instalaciones</h3>
-<dl><dt>01 &nbsp; Geometría y conexiones</dt><dd>Ejes, cotas y encuentros visibles. Si un tramo desaparece detrás de un equipo, el modelo debe distinguir la parte medida de la pendiente de verificar.</dd>
-<dt>02 &nbsp; Identificación de elementos</dt><dd>Familias y códigos para relacionar equipos, válvulas y llaves con su inventario. La función de una línea y el diámetro nominal se contrastan con esquemas y fichas.</dd>
-<dt>03 &nbsp; Espacio de mantenimiento</dt><dd>Secciones por los puntos críticos y comprobación de accesos con las holguras de servicio indicadas por el fabricante.</dd></dl></div></div></section>
+<div class="salaFotos">
+<a href="../bim-v3/sala.webp" data-sala><img src="../bim-v3/sala.webp" loading="lazy" width="900" height="1200" alt="Vista de la bancada de calderas y de los ramales superiores"><span>Sala de calderas ↗</span></a>
+<a href="../bim-v3/calderas.webp" data-sala><img src="../bim-v3/calderas.webp" loading="lazy" width="1360" height="1020" alt="Conexión de las tuberías a las calderas"><span>Conexiones ↗</span></a>
+<a href="../bim-v3/tuberias.webp" data-sala><img src="../bim-v3/tuberias.webp" loading="lazy" width="1360" height="1020" alt="Cruces de tuberías por encima de las calderas"><span>Cruces en altura ↗</span></a>
+</div></div>
+<div class="wrap salaDetalles">
+<div><h3>Del levantamiento al detalle</h3><p>Vistas de trabajo guardadas en Revit. Al aislar un grupo de bombas se puede estudiar cómo llegan los ramales a cada equipo y dónde quedan las válvulas para su mantenimiento.</p></div>
+<div class="muestras">
+<figure><img src="../bim-v3/levantamiento.png" width="128" height="128" loading="lazy" alt="Puntos del escaneo visibles en el archivo de trabajo"><figcaption>Nube de puntos</figcaption></figure>
+<figure><img src="../bim-v3/conjunto.png" width="128" height="128" loading="lazy" alt="Vista axonométrica del modelo de conjunto sin cubierta"><figcaption>Modelo de sala</figcaption></figure>
+<figure><img src="../bim-v3/bombas.png" width="128" height="128" loading="lazy" alt="Detalle en perspectiva de un grupo de bombeo"><figcaption>Bombas</figcaption></figure>
+<figure><img src="../bim-v3/colectores.png" width="128" height="128" loading="lazy" alt="Vista en planta de los ramales paralelos"><figcaption>Ramales</figcaption></figure>
+</div></div>
+</section>
+
 <section class="wrap pad duo redesIntro"><div>
 <p class="tag">Consulta del modelo · Vivienda con patios</p>
 <h2>¿Qué tuberías pasan por esta zona?</h2>
@@ -46,8 +58,8 @@
 <section id="estudios" class="soft pad"><div class="wrap"><p class="tag"><span>02</span>Apoyo a estudios de arquitectura e ingeniería</p><h2>Tu equipo ya tiene el modelo.<br>¿Qué hay que modificar?</h2>
 <p class="intro">Una revisión puede afectar a una familia, una disciplina o todo un bloque de viviendas. Antes de empezar se identifican el archivo de referencia, la versión de Revit, los vínculos que hay que respetar y los planos que deben volver a emitirse.</p>
 <div class="casos">
-<article><img src="../bim-v2/francia.webp" width="1360" height="656" loading="lazy" alt="Archivo de trabajo en Revit de un bloque de viviendas en Francia, con sus vistas de instalaciones"><p class="tag">Francia · Edificio residencial</p><h3>Revisar arquitectura, fontanería y electricidad</h3><p>En este bloque de viviendas en Francia, la arquitectura y la fontanería se modificaron en archivos independientes. La captura muestra la vista de electricidad del edificio en Revit.</p><p>Cuando cambia una vivienda tipo, la revisión debe distinguir las plantas donde se repite de aquellas que tienen una distribución diferente.</p></article>
-<article><img src="../bim-v2/apartamentos.webp" width="958" height="646" loading="lazy" alt="Sección de dos apartamentos superpuestos con sus referencias de nivel y una cota de encuentro"><p class="tag">Islandia · Apartamentos</p><h3>Revisar el encuentro entre dos plantas</h3><p>En este edificio de apartamentos, el trabajo incluyó una modificación del modelo de Revit y la revisión de encuentros en sección. El corte muestra el encuentro de fachada y forjado entre los apartamentos 101 y 201.</p><p>Una indicación en sección puede afectar al nivel de un elemento, a su desfase o al espesor del tipo. Identificar cuál cambia evita alterar otras plantas por error.</p></article>
+<article><img src="../bim-v3/francia.webp" width="1360" height="656" loading="lazy" alt="Archivo de trabajo en Revit de un bloque de viviendas en Francia, con sus vistas de instalaciones"><p class="tag">Francia · Edificio residencial</p><h3>Revisar arquitectura, fontanería y electricidad</h3><p>En este bloque de viviendas en Francia, la arquitectura y la fontanería se modificaron en archivos independientes. La captura muestra la vista de electricidad del edificio en Revit.</p><p>Cuando cambia una vivienda tipo, la revisión debe distinguir las plantas donde se repite de aquellas que tienen una distribución diferente.</p></article>
+<article><img src="../bim-v3/apartamentos.webp" width="958" height="646" loading="lazy" alt="Sección de dos apartamentos superpuestos con sus referencias de nivel y una cota de encuentro"><p class="tag">Islandia · Apartamentos</p><h3>Revisar el encuentro entre dos plantas</h3><p>En este edificio de apartamentos, el trabajo incluyó una modificación del modelo de Revit y la revisión de encuentros en sección. El corte muestra el encuentro de fachada y forjado entre los apartamentos 101 y 201.</p><p>Una indicación en sección puede afectar al nivel de un elemento, a su desfase o al espesor del tipo. Identificar cuál cambia evita alterar otras plantas por error.</p></article>
 </div><a class="more" href="#presupuesto" data-choice="cambios">Presupuestar una modificación en Revit <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a>
 </div></section>
 <section class="wrap pad duo" id="planos"><div><p class="tag"><span>03</span> Galerías comerciales · La Rondilla</p>
@@ -56,11 +68,11 @@
 <p>El archivo editable permite continuar el proyecto. Las imágenes ayudan a valorar cómo quedan los accesos, los escaparates y los pasos entre locales antes de ejecutar la reforma.</p>
 <a class="more" href="#presupuesto" data-choice="planos">Pasar mis planos a Revit <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a></div>
 <figure><div class="switch" role="group" aria-label="Vistas de las galerías"><button data-foto="galeria" aria-pressed="true">Interior</button><button data-foto="fachada" aria-pressed="false">Acceso</button></div>
-<img id="rondilla" src="../bim-v2/galeria.webp" alt="Propuesta interior para la galería comercial" width="1360" height="764" loading="lazy"><figcaption>Infografía del proyecto de reforma de las galerías.</figcaption></figure></section>
+<img id="rondilla" src="../bim-v3/galeria.webp" alt="Propuesta interior para la galería comercial" width="1360" height="764" loading="lazy"><figcaption>Infografía del proyecto de reforma de las galerías.</figcaption></figure></section>
 <section id="rehabilitacion" class="dark pad"><div class="wrap duo">
 <figure><div class="compare detail">
-<img class="behind" loading="lazy" src="../bim-v2/lineas.webp" width="614" height="614" alt="Dibujo de los pilares, los arcos y las ventanas del patio en Revit">
-<img class="above" loading="lazy" src="../bim-v2/superposicion.webp" width="616" height="614" alt="Puntos del escaneo sobre las líneas de la segunda vista del patio">
+<img class="behind" loading="lazy" src="../bim-v3/lineas.webp" width="614" height="614" alt="Dibujo de los pilares, los arcos y las ventanas del patio en Revit">
+<img class="above" loading="lazy" src="../bim-v3/superposicion.webp" width="616" height="614" alt="Puntos del escaneo sobre las líneas de la segunda vista del patio">
 <div class="separator" aria-hidden="true"><span>↔</span></div>
 <span class="flag">Con nube</span><span class="flag r">Solo modelo</span>
 <input type="range" min="0" max="100" value="44" aria-label="Mostrar más o menos puntos sobre el trazado de los arcos" aria-describedby="detalle">
@@ -73,8 +85,8 @@
 <a class="more" href="../escaner-v12/patrimonio/">Ver levantamientos de patrimonio <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a></div>
 </div></section>
 <section class="wrap pad duo" id="patio"><div><p class="tag">Casa palacio · Del escaneo a la imagen</p><h2>¿Qué parte del modelo procede de la medición?</h2><p>Al desplazar la línea se ven los puntos del levantamiento sobre el trazado y la vista renderizada del patio. Las dos imágenes representan el mismo espacio. Para revisar el encaje de una carpintería interesa la primera. Para explicar el proyecto al cliente, la segunda.</p></div><figure><div class="compare" data-mode="render">
-<img class="behind" src="../bim-v2/patio.webp" width="1115" height="726" loading="lazy" alt="Vista renderizada del modelo del patio, con los arcos y la cubierta acristalada">
-<img class="above" src="../bim-v2/registro.webp" width="1099" height="715" loading="lazy" alt="Nube de puntos superpuesta al dibujo del mismo patio">
+<img class="behind" src="../bim-v3/patio.webp" width="1115" height="726" loading="lazy" alt="Vista renderizada del modelo del patio, con los arcos y la cubierta acristalada">
+<img class="above" src="../bim-v3/registro.webp" width="1099" height="715" loading="lazy" alt="Nube de puntos superpuesta al dibujo del mismo patio">
 <div class="separator" aria-hidden="true"><span>↔</span></div>
 <span class="flag">Nube + trazado</span><span class="flag r">Modelo</span>
 <input type="range" min="0" max="100" value="44" aria-label="Comparar la nube y la vista del modelo del patio" aria-describedby="ayuda">
@@ -88,13 +100,13 @@
 <a class="more" href="#presupuesto" data-choice="estado">Consultar un levantamiento BIM <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a></div>
 <figure id="serie"><div class="switch" role="group" aria-label="Vistas de la vivienda"><button aria-pressed="false" data-view="nube">Nube</button><button aria-pressed="true" data-view="modelo">Modelo</button><button aria-pressed="false" data-view="planta">Planta</button></div>
 <div class="stage">
-<a href="../bim-v2/modelo.webp" data-zoom><img src="../bim-v2/modelo.webp" loading="lazy" width="946" height="714" alt="Modelo exterior de la vivienda con la cubierta, el acceso y el jardín"><span>Ampliar ↗</span></a>
-<a href="../bim-v2/nube.webp" data-zoom hidden><img src="../bim-v2/nube.webp" loading="lazy" width="886" height="730" alt="Nube de puntos de la vivienda en obra con la estructura de cubierta visible"><span>Ampliar ↗</span></a>
-<a href="../bim-v2/planta.webp" data-zoom hidden><img src="../bim-v2/planta.webp" loading="lazy" width="260" height="312" alt="Detalle en planta de cocina, estar y comedor exterior"><span>Ampliar ↗</span></a>
+<a href="../bim-v3/modelo.webp" data-zoom><img src="../bim-v3/modelo.webp" loading="lazy" width="946" height="714" alt="Modelo exterior de la vivienda con la cubierta, el acceso y el jardín"><span>Ampliar ↗</span></a>
+<a href="../bim-v3/nube.webp" data-zoom hidden><img src="../bim-v3/nube.webp" loading="lazy" width="886" height="730" alt="Nube de puntos de la vivienda en obra con la estructura de cubierta visible"><span>Ampliar ↗</span></a>
+<a href="../bim-v3/planta.webp" data-zoom hidden><img src="../bim-v3/planta.webp" loading="lazy" width="260" height="312" alt="Detalle en planta de cocina, estar y comedor exterior"><span>Ampliar ↗</span></a>
 </div><figcaption aria-live="polite">Vista del modelo. Sigue el contorno de la cubierta hasta el porche de entrada.</figcaption></figure>
 </div></section>
 <section class="pad" id="instalaciones"><div class="wrap duo">
-<figure><div class="map"><img src="../bim-v2/conductos.webp" width="1003" height="815" loading="lazy" alt="Detalle en tres dimensiones de conductos, derivaciones y bandeja de instalaciones">
+<figure><div class="map"><img src="../bim-v3/conductos.webp" width="1003" height="815" loading="lazy" alt="Detalle en tres dimensiones de conductos, derivaciones y bandeja de instalaciones">
 <button aria-label="1. Cruce con bandeja" aria-pressed="true">1</button><button aria-label="2. Cambio de dirección" aria-pressed="false">2</button><button aria-label="3. Derivación" aria-pressed="false">3</button></div>
 <figcaption id="zone" aria-live="polite"><strong>1 · Cruce con bandeja</strong>Una sección por el cruce permite comprobar la separación vertical entre la bandeja y el conducto.</figcaption></figure>
 <div><p class="tag">Coordinación de instalaciones</p>
@@ -148,5 +160,5 @@
 <a id="mail" class="link12" href="mailto:info@estudiovirtual.es?subject=Consulta%20BIM">Preparar correo <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a><p class="fine">El botón abre tu aplicación de correo con un borrador editable. Si usas correo web, puedes copiar la consulta y enviarla a info@estudiovirtual.es.</p><button id="copiar" hidden>Copiar consulta</button><span id="aviso" role="status"></span>
 </div></div></section></main>
 <footer class="foot12"><div class="wrap"><div class="legal"><span>© 2026 Estudio Virtual</span><a href="../politica-privacidad/#aviso">Aviso legal</a><a href="../politica-privacidad/">Privacidad</a><a href="../politica-privacidad/#cookies">Cookies</a><a href="../contacto-cc/">Contacto</a></div></div></footer>
-<dialog aria-label="Vista ampliada de la vivienda"><div class="tools"><button id="escala">Aumentar +</button><button id="cerrar" aria-label="Cerrar ampliación" autofocus>Cerrar ×</button></div><img alt=""></dialog>
+<dialog aria-label="Imagen ampliada"><div class="tools"><button id="escala">Aumentar +</button><button id="cerrar" aria-label="Cerrar ampliación" autofocus>Cerrar ×</button></div><img alt=""></dialog>
 </body></html>
