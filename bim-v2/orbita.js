@@ -141,6 +141,26 @@ document.addEventListener('keydown',e=>{
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&root.classList.contains('grande'))q('#ampliar').click()});
 new ResizeObserver(render).observe(c.parentNode);
+// Algunos navegadores omiten el primer click táctil después de arrastrar el lienzo.
+let tap=null,handled=null;
+root.addEventListener('pointerdown',e=>{
+ const button=e.target.closest('button');
+ tap=button&&e.pointerType==='touch'&&e.isPrimary&&!button.matches(':disabled')?{button,x:e.clientX,y:e.clientY,id:e.pointerId}:null
+});
+root.addEventListener('pointercancel',()=>{tap=null});
+root.addEventListener('pointerup',e=>{
+ const last=tap;tap=null;
+ if(!last||last.id!==e.pointerId||Math.hypot(e.clientX-last.x,e.clientY-last.y)>9)return;
+ if(document.elementFromPoint(e.clientX,e.clientY)?.closest('button')!==last.button)return;
+ handled={button:last.button,time:performance.now()};
+ last.button.click()
+});
+root.addEventListener('click',e=>{
+ if(e.isTrusted&&e.detail!==0&&handled&&performance.now()-handled.time<650&&e.target.closest('button')===handled.button&&e.pointerType!=='mouse'){
+  e.preventDefault();e.stopImmediatePropagation();handled=null
+ }
+},true);
+
 const start=async()=>{
  const token=++request;q('#reintento').hidden=true;root.removeAttribute('data-error');
  q('#controles').disabled=true;status.textContent='Cargando modelo…';
