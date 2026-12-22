@@ -1,0 +1,7 @@
+@media(min-width:851px){
+  #palacio h1{font-size:clamp(30px,3.55vw,62px);letter-spacing:-.055em}
+  #encargos .casos{row-gap:42px}
+}
+#encargos article{border-top:1px solid #cbd6e5;padding-top:24px}
+#encargos .casos article .tag{color:#144eb9}
+#encargos .casos article .more{margin-top:12px}

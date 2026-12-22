@@ -1,0 +1,64 @@
+button,select{font:600 15px/1.45 EvP,Arial,sans-serif;cursor:pointer;color:inherit}
+button:focus-visible,select:focus-visible{outline:3px solid #e89536;outline-offset:3px}
+h1,h2,p,figure{margin:0}
+h1,h2{font:700 clamp(38px,4.6vw,82px)/1.07 EvP,Arial,sans-serif;letter-spacing:-.05em;text-wrap:balance}
+h2{font-size:clamp(31px,3.15vw,56px);line-height:1.13}
+section:not(.band) .tag{color:#144eb9}
+section:not(.band) p:not(.tag){margin-top:19px;color:#36475e;max-width:51ch;text-wrap:pretty}
+.render{min-height:clamp(490px,42vw,770px)}
+.render .art{width:72%}
+.render .art:after{background:linear-gradient(90deg,#191e25 0%,rgba(25,30,37,.87) 10%,transparent 49%),linear-gradient(0deg,#09102e6b,transparent 23%)}
+.render .copy{width:44%;max-width:600px}
+.render .desc{max-width:37ch;text-shadow:0 1px 5px #111}
+.buttons,.textlink{display:flex;align-items:center;gap:18px 26px;flex-wrap:wrap;font:600 15px/1.4 EvP,Arial,sans-serif}
+.textlink{margin-top:23px;width:fit-content;color:#1552c8;gap:12px;text-decoration:none}
+.textlink:hover{text-decoration:underline}
+.textlink svg{width:21px;height:21px}
+.cap12 svg{transform:none}
+.section{padding-block:clamp(58px,6.6vw,108px)}
+.split,.heading,.works{display:grid;grid-template-columns:39fr 55fr;align-items:center;gap:6%}
+.heading{grid-template-columns:50fr 44fr;margin-bottom:36px}
+.heading p:not(.tag){justify-self:end}
+.case,.split>*{min-width:0}
+.choices:not([hidden]){display:flex;gap:6px;margin-bottom:14px}
+.choices button{padding:10px 18px;border:1px solid #c8d2df;background:white;min-height:44px}
+.choices button:hover{background:#e8effb}
+.choices button[aria-pressed=true]{color:white;background:#10254c;border-color:#10254c}
+figure .open{position:relative;display:block;cursor:zoom-in;background:#f4f4f2}
+figure img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+figure .open span{position:absolute;bottom:12px;right:12px;display:grid;place-items:center;background:#09152dcc;color:white;width:44px;height:44px}
+figure a:hover span{background:#1959df}
+figcaption{font-size:16px;line-height:1.4;margin-top:12px;color:#36475e}
+.case figcaption{min-height:2.8em}
+.case img{object-fit:contain;background:#f6f7f9}
+.pale{background:#f2f5f8}
+.works{grid-template-columns:1fr 1fr;gap:34px 26px}
+.works figcaption,.tour figcaption{font:600 16px/1.45 EvP,Arial,sans-serif;color:inherit}
+.contact{padding:clamp(24px,3vw,60px);background:white}
+.contact label{display:block;font:600 19px/1.4 EvP,Arial,sans-serif}
+.contact select{margin:14px 0 24px;width:100%;padding:13px 10px;background:white;border:1px solid #7d8ca6;color:#10254c}
+.contact p{font-size:16px;margin-bottom:8px}
+dialog{background:transparent;overflow:visible;padding:0;border:none;max-width:96vw;max-height:96dvh}
+dialog::backdrop{background:#050a16f5}
+dialog img{max-width:96vw;max-height:83dvh;display:block;margin:auto}
+dialog button{display:block;margin:0 0 10px auto;background:#fff;border:none;padding:11px 18px}
+html:has(dialog[open]){overflow:hidden}
+@media(max-width:1050px){
+.render .copy{width:49%}.render .art:after{background:linear-gradient(90deg,#191e25 3%,#191e25cf 23%,transparent 65%)}
+.split{grid-template-columns:40fr 56fr;gap:4%}.choices button{padding:9px 13px}.buttons{gap:16px}.desc{font-size:18px}
+}
+@media(max-width:790px){
+.render{min-height:0}.render .art{width:100%;height:55vw;max-height:370px}
+.render .art:after{background:linear-gradient(0deg,#191e25,transparent 27%)}
+.render .copy{width:auto;padding:5px 0 27px}.render .desc{max-width:47ch}
+.render h1{font-size:clamp(38px,9vw,54px)}
+.render .cap12{position:absolute;top:10px;bottom:auto;right:3%;margin:0;background:#09152dc9;color:white;padding:8px 12px;gap:9px}
+.split,.heading,.works{grid-template-columns:1fr;gap:27px}
+.heading{gap:0;margin-bottom:24px}.heading p:not(.tag){justify-self:start}
+.section{padding-block:42px}
+.choices button{padding:8px 4px;flex:auto;font-size:14px}
+.case figcaption{min-height:4.2em}.contact{padding:20px 16px}.contact select{font-size:14px}
+.buttons{font-size:14px;gap:15px 20px}.buttons .link12{font-size:14px;padding:12px 15px;gap:12px}
+}
+@media(max-width:430px){.render .tag{font-size:10px;letter-spacing:.08em;gap:10px}.render .tag span{gap:10px}.render .tag span:after{width:24px}}
+@media(min-width:791px){.render .cap12{background:#09152dbd;padding:9px 14px}}
