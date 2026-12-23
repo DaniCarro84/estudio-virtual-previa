@@ -133,7 +133,7 @@ const expand=q('#ampliar');
 expand.onclick=()=>{
  const open=root.classList.toggle('grande');
  document.body.classList.toggle('fijo',open);
- expand.textContent=open?'Cerrar ?':'Ampliar';
+ expand.textContent=open?'Cerrar ×':'Ampliar';
  if(open)expand.focus({preventScroll:true});
  // El toque puede cambiar el foco al terminar de procesarse.
  else requestAnimationFrame(()=>expand.focus({preventScroll:true}));
