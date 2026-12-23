@@ -1,0 +1,75 @@
+.evtechnical {
+  --base: #f3f5f6;
+  color: #09102e;
+}
+.evtechnical .art picture {
+  display: block;
+  height: 100%;
+}
+.evtechnical .art img {
+  object-position: center;
+}
+.evtechnical .art::after {
+  background: linear-gradient(90deg, var(--base) 19%, transparent 58%);
+}
+.evtechnical h1 {
+  margin: 0;
+  font: 700 clamp(42px, 4.32vw, 81px)/1.07 EvP, Arial, sans-serif;
+  letter-spacing: -.052em;
+}
+.evtechnical .desc {
+  max-width: 485px;
+}
+.evscope dl {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 30px 4%;
+  margin: 34px 0 30px;
+}
+.evscope dl div {
+  border-top: 1px solid #9db4ce;
+  padding-top: 17px;
+}
+.evscope dt {
+  margin-bottom: 6px;
+  color: #164eb2;
+  font: 600 18px/1.4 EvP, Arial, sans-serif;
+}
+.evscope dd {
+  margin: 0;
+}
+.evscope a {
+  color: #154fc6;
+}
+.evscope + .evcaseproof {
+  border-top: 1px solid #c8d3e2;
+}
+@media (max-width: 1120px) {
+  .evtechnical h1 {
+    font-size: clamp(38px, 4.25vw, 48px);
+  }
+}
+@media (max-width: 790px) {
+  .band.evtechnical .art {
+    order: 1;
+    height: clamp(165px, 49vw, 310px);
+  }
+  .band.evtechnical .art::after {
+    background: linear-gradient(180deg, var(--base), transparent 25%);
+  }
+  .band.evtechnical .copy {
+    padding: 38px 0 12px;
+  }
+  .evtechnical h1 {
+    font-size: clamp(36px, 8.6vw, 48px);
+  }
+  .evscope dl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 480px) {
+  .evscope dl {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
