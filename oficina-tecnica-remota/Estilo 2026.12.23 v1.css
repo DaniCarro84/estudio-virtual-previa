@@ -1,0 +1,1 @@
+.evcaseproof{padding:clamp(30px,5vw,75px) 0}.evproof{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:22px;margin:24px 0}.evproof figure{margin:0}.evproof img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#eef2f8}.evproof figcaption{margin-top:12px}.evproof p{margin:6px 0}.evtrust{margin:40px 0}
