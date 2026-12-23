@@ -1,0 +1,11 @@
+.evhero img{height:auto}
+.evcases.evcaseproof{padding:clamp(44px,6vw,80px) 0}
+.evproof{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin:24px 0}
+.evproof figure{margin:0}
+.evproof img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.evproof figcaption{margin-top:12px}
+.evcaseproof .evproof p{margin:6px 0 0;font-size:18px}
+.evtrust{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,5vw,70px);margin:clamp(36px,6vw,76px) 0}
+.evcases .evtrust h2{margin-bottom:14px;font-size:clamp(25px,2.4vw,36px)}
+.evcases .evtrust p{margin-bottom:0}
+@media (max-width:790px){.evproof,.evtrust{grid-template-columns:1fr}}
