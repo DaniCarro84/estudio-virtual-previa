@@ -59,5 +59,10 @@
     const body=['Hola,','','Quisiera solicitar presupuesto para este servicio.',select.value,'',...fields.map(f=>f+': '),'Fecha prevista: ','','Gracias.'];
     get('mail').href='mailto:info@estudiovirtual.es?subject='+encodeURIComponent(select.value)+'&body='+encodeURIComponent(body.join('\r\n'));
   }
+  for(const a of document.querySelectorAll('a[data-encargo]'))a.addEventListener('click',e=>{
+    if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+    select.selectedIndex=Number(a.dataset.encargo);
+    contact();
+  });
   select.addEventListener('change',contact);contact();
 })();
