@@ -36,7 +36,7 @@ if(zoom){
 }
 const work=one('#work');
 if(work){
- const v=new URL(location.href).searchParams.get('trabajo');work.value=/^[0-8]$/.test(v)?v:'4';
+ const v=new URL(location.href).searchParams.get('trabajo');work.value=Array.from(work.options).some(option=>option.value===v)?v:'4';
  const text=()=>['Hola,','Quisiera consultar un trabajo de Estudio Virtual.','Encargo: '+work.selectedOptions[0].text,'Entrega y formato: '+one('#result').value,'Documentación disponible: '+one('#origin').value,'Fecha: '+one('#when').value,'Gracias.'].join('\r\n');
  function update(){
   one('#manual').hidden=true;one('#status').textContent='';

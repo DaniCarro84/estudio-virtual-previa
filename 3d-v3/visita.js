@@ -26,22 +26,38 @@
   dialog.querySelector('button').onclick = () => dialog.close();
   dialog.addEventListener('close', () => slot.replaceChildren());
   dialog.onclick = e => { if (e.target === dialog) dialog.close(); };
-  const select = get('tipo');
-  function contact() {
-    if (select.selectedIndex !== 0) {
-      // visual.js prepara los encargos sobre plano. Las vistas de espacios existentes piden ubicación.
-      if (select.selectedIndex === 2) {
-        get('mail').href = 'mailto:info@estudiovirtual.es?subject=' + encodeURIComponent(select.value) +
-          '&body=' + encodeURIComponent(['Hola,', 'Quisiera solicitar presupuesto para una panorámica de 360°.', 'Espacio y localidad: ', 'Puntos de vista: ', 'Fecha prevista: '].join('\r\n'));
-      }
-      return;
-    }
-    const body = ['Hola,', '', 'Quisiera solicitar presupuesto para una visita virtual Matterport.',
-      'Tipo de espacio y localidad: ', 'Superficie aproximada: ', 'Zonas de interés: ',
-      'Fecha prevista: ', '', 'Gracias.'].join('\r\n');
-    get('mail').href = 'mailto:info@estudiovirtual.es?subject=' +
-      encodeURIComponent('Visita virtual Matterport') + '&body=' + encodeURIComponent(body);
+  const video=get('oficina'), chapters=Array.from(document.querySelectorAll('[data-second]'));
+  function mark(){
+    const current=chapters.filter(b=>Number(b.dataset.second)<=video.currentTime).pop();
+    chapters.forEach(b=>b.setAttribute('aria-pressed',String(b===current&&!video.ended)));
   }
-  select.addEventListener('change', contact);
-  contact();
+  video.addEventListener('timeupdate',mark);
+  video.addEventListener('ended',mark);
+  for(const button of chapters) button.onclick=()=>{
+    get('avisoVideo').textContent='';
+    const second=Number(button.dataset.second);
+    if(video.readyState>=1)video.currentTime=second;
+    else video.onloadedmetadata=()=>{video.currentTime=second;video.onloadedmetadata=null};
+    video.play().catch(e=>{if(e.name!=='AbortError')get('avisoVideo').textContent='Pulsa el botón de reproducción del vídeo para continuar.'});
+  };
+  const select=get('tipo');
+  const data=[
+    ['Indica dónde está el espacio, su superficie y qué zonas quieres mostrar.','Tipo de espacio y localidad','Superficie aproximada','Zonas que se visitarán'],
+    ['Cuéntanos qué parte del proyecto quieres recorrer y en qué dispositivo.','Planos o modelo disponibles','Estancias y acabados','Gafas o dispositivo previsto'],
+    ['Indica desde qué puntos necesitas observar el espacio.','Espacio y localidad','Puntos de vista','Uso de las panorámicas'],
+    ['Indica las estancias, el número de vistas y los acabados.','Estancias y vistas','Planos o modelo disponibles','Materiales y referencias'],
+    ['Dinos qué fachadas quieres enseñar y en qué entorno.','Fachadas y vistas','Planos o modelo disponibles','Entorno y hora del día'],
+    ['Indica las plantas y qué mobiliario debemos representar.','Plantas y escala','Documentación disponible','Mobiliario y acabados'],
+    ['Indica si tienes planos, medidas o una nube de puntos y el formato de entrega.','Documentación de partida','Nivel de detalle y uso','Programa, versión y formato'],
+    ['Indica cuántas fotografías tienes, qué quieres corregir y qué debe mantenerse.','Cantidad y resolución de fotografías','Retoque solicitado','Elementos que deben conservarse','Uso y formato final'],
+    ['Indica cuántas vistas tienes, el ambiente buscado y qué elementos son definitivos.','Vistas y resolución','Luz y acabados de referencia','Elementos que deben conservarse','Uso y formato final'],
+    ['Describe el recorrido, su duración y el medio en que se va a reproducir.','Planos o modelo disponibles','Recorrido y duración','Formato y destino']
+  ];
+  function contact(){
+    const [hint,...fields]=data[select.selectedIndex];
+    get('detalleTipo').textContent=hint;
+    const body=['Hola,','','Quisiera solicitar presupuesto para este servicio.',select.value,'',...fields.map(f=>f+': '),'Fecha prevista: ','','Gracias.'];
+    get('mail').href='mailto:info@estudiovirtual.es?subject='+encodeURIComponent(select.value)+'&body='+encodeURIComponent(body.join('\r\n'));
+  }
+  select.addEventListener('change',contact);contact();
 })();

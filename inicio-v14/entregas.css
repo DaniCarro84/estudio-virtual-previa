@@ -47,3 +47,44 @@ html:has(dialog[open]){overflow:hidden;overscroll-behavior:none}
 .evprivacy h1{font-size:clamp(34px,4vw,60px)}
 .evprivacy section{margin:40px 0;scroll-margin-top:100px}
 .evprivacy p a{color:#144fc6}
+
+/* Cabecera compartida. Reservar su altura también al navegar a un ancla. */
+:root{--evBar:88px;scroll-padding-top:var(--evBar)}
+body header.ev12nav{position:fixed!important;inset:0 0 auto!important;width:100%!important;height:var(--evBar);z-index:10001!important;box-shadow:0 1px 0 #0b1c3419}
+header.ev12nav + main,body header.ev12nav + #grve-content{margin-top:var(--evBar)!important}
+body header.ev12nav .bar{height:var(--evBar)}
+@media(max-width:1020px){:root{--evBar:70px}body header.ev12nav nav{max-height:calc(100vh - var(--evBar));max-height:calc(100dvh - var(--evBar));overflow-y:auto;overscroll-behavior:contain}}
+@media(max-height:500px){:root{--evBar:54px}body header.ev12nav img{width:128px}}
+.evCover{position:relative;background:#f4f6f9;display:grid;align-items:center;min-height:clamp(470px,43vw,745px);isolation:isolate}
+.evCover>img{display:block;position:absolute;inset:0 0 0 auto;width:51%;height:100%;object-fit:cover;object-position:58% center;z-index:-1}
+.evCover .wrap>div{max-width:45%;padding:clamp(44px,5vw,95px) 0}
+.evCover h1{font:700 clamp(38px,4.35vw,76px)/1.07 EvP,Arial,sans-serif;letter-spacing:-.054em;margin:0 0 23px}
+.evCover em{font-style:normal;color:#1852bf}
+.evCover p:not(.evk){font:400 clamp(18px,1.44vw,23px)/1.47 EvH,Arial,sans-serif;max-width:36ch;margin:0 0 26px}
+.evActions{display:flex;flex-wrap:wrap;align-items:center;gap:15px 25px;font:600 15px EvP,Arial}
+.evActions a:last-child{text-decoration:none;color:#1547a6}
+@media(max-width:820px){.evCover{display:flex;flex-direction:column;align-items:stretch}.evCover .wrap>div{max-width:none;padding:32px 0}.evCover p:not(.evk){max-width:56ch;margin-bottom:20px}.evCover h1{font-size:clamp(33px,9vw,54px);margin-bottom:18px}.evCover>img{width:100%;position:relative;height:auto;aspect-ratio:16/9}.evActions{gap:15px;font-size:14px}}
+.evPanoramic .presenta{max-width:640px}
+.evPanoramic .presenta p.tag{color:#e5efff!important}
+.evPanoramic .buttons a:not(.eva){color:white}
+.evPanoramic .buttons .eva{padding:15px 20px!important}
+.evServices{padding:clamp(46px,5vw,94px) 0 0}
+.evServices h2{font:700 clamp(30px,3.2vw,55px)/1.16 EvP,Arial,sans-serif;letter-spacing:-.045em;margin:0 0 35px}
+.evSteps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4%}
+.evSteps article{border-top:2px solid #1852bf;padding:22px 0 0;display:flex;flex-direction:column}
+.evSteps h3{margin:0 0 10px;font:600 clamp(21px,1.8vw,30px)/1.25 EvP,Arial;letter-spacing:-.03em}
+.evSteps p{margin:0 0 19px;font-size:18px;line-height:1.55}
+.evSteps a{margin-top:auto;color:#144fc6;font:600 15px/1.5 EvP,Arial;text-decoration:none}
+.evSteps a:hover,.evActions a:last-child:hover{text-decoration:underline}
+.evChapters{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:18px}
+.evChapters button{border:1px solid #b1bdcf;border-radius:4px;padding:10px 13px;background:#fff;color:#0b1c34;min-height:44px;font:600 14px/1.35 EvP,Arial}
+.evChapters button[aria-pressed=true],.evChapters button:hover{background:#154fc6;color:#fff;border-color:#154fc6}
+#avisoVideo:empty{display:none}
+#detalleTipo{color:#1b3e7d}
+@media(max-width:820px){.evSteps{grid-template-columns:1fr;gap:28px}.evServices h2{margin-bottom:26px}.evSteps article{padding-top:16px}.evSteps p{margin-bottom:12px}.evChapters{display:grid;grid-template-columns:1fr 1.3fr}.evChapters button{padding:9px 5px;font-size:13px}.evPanoramic .buttons .eva{padding:12px 14px!important;font-size:14px!important}}
+
+body .evSteps article>p:not(.tag){margin:0 0 17px}
+body .evServices>p.evk{margin-top:0;color:#1547a6}
+body .evSteps article a{padding:5px 0}
+#visitas .evChapters button{cursor:pointer}
+body .skip:focus{z-index:10005}
