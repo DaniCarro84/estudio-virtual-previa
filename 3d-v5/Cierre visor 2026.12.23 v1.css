@@ -1,0 +1,4 @@
+@media (pointer: coarse) {
+  dialog[open] > button,
+  #sala[open] .salaBar button { min-width: 44px; min-height: 44px; }
+}

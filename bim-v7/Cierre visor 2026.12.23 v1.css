@@ -1,0 +1,5 @@
+#visor.grande { z-index: 10002; }
+
+@media (pointer: coarse) {
+  #visor.grande #ampliar { min-width: 44px; min-height: 44px; }
+}
