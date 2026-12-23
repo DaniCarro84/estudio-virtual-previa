@@ -19,7 +19,7 @@ body .evwork>div>div{max-width:70%}body .evwork h2,.evcases h2{font-size:clamp(3
 .evfilm{position:relative;display:grid;align-items:center;color:#fff;isolation:isolate;min-height:clamp(540px,48vw,845px);background:#0b1c34}.evfilm>img,.evfilm:before{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}.evfilm:before{content:'';z-index:-1;background:linear-gradient(90deg,rgba(5,15,34,.88),rgba(7,18,37,.62) 34%,transparent 73%),linear-gradient(0deg,#0208199c,transparent 16%)}
 .evfilm .wrap{padding:75px 0}.evfilm .wrap>div{width:56%}.evfilm .wrap p:not(.evk){max-width:455px}.evfilm small{position:absolute;bottom:15px;right:7%;font:400 15px EvH,Arial}.evfilm .evbtns a{color:white;font:600 15px EvP,Arial}.evshow img{width:100%;height:auto;margin-top:22px;display:block}
 .evcompare{position:relative;aspect-ratio:16/9;overflow:hidden;background:#e8edf5;--pos:65%}.evcompare img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none}.evcompare img+img{clip-path:inset(0 calc(100% - var(--pos)) 0 0)}.evcompare span{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;background:white;box-shadow:0 0 7px #0007}.evcompare span:before{position:absolute;content:'↔';left:0;top:50%;transform:translate(-50%,-50%);background:white;border-radius:50%;color:#0a2145;font:24px/46px Arial;width:46px;text-align:center;box-shadow:0 2px 12px #0003}
-.evcompare input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:ew-resize;margin:0;touch-action:pan-y}.evcompare:focus-within{outline:3px solid #1952b5;outline-offset:3px}.evtools{margin:18px 0 32px}.evtools a{margin-left:auto;font:600 15px EvP,Arial;color:#144fc6}.evcases .evscene h3{margin-bottom:10px}body p.evnote{font:400 16px/1.5 EvH,Arial;color:#415573;max-width:74ch;margin:18px 0 24px}
+.evcompare input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:ew-resize;margin:0;touch-action:none}.evcompare:focus-within{outline:3px solid #1952b5;outline-offset:3px}.evtools{margin:18px 0 32px}.evtools a{margin-left:auto;font:600 15px EvP,Arial;color:#144fc6}.evcases .evscene h3{margin-bottom:10px}body p.evnote{font:400 16px/1.5 EvH,Arial;color:#415573;max-width:74ch;margin:18px 0 24px}
 .evbrief{align-items:start;grid-template-columns:1fr 1.22fr}.evbrief a{color:#154fc6}.evbox{background:#eff4fc;padding:clamp(18px,3vw,52px)}.evbox label{display:block;font:600 15px EvP,Arial;margin-bottom:7px}.evbox input,.evbox textarea,.evbox select{padding:12px;background:white;border:1px solid #9eafc5;color:#09102e;font:400 17px EvH,Arial;width:100%;margin-bottom:18px;border-radius:3px}.evbox textarea{resize:vertical}.evbox p#status{margin:12px 0 0;font-size:16px}
 .evgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:38px 28px}.evpic{position:relative;display:block;overflow:hidden}.evpic img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;height:auto}.evpic span{background:#08162ddd;color:white;position:absolute;bottom:12px;left:12px;font:600 13px EvP,sans-serif;padding:6px 12px}.evgrid h2{font-size:clamp(20px,1.65vw,28px);margin:18px 0 10px}.evgrid figcaption p:not(.evk){font-size:17px}
 #evzoom{padding:14px;background:#0b1830;color:white;width:min(96vw,1500px);max-width:99vw;border:0}#evzoom::backdrop{background:#050b19eb}#evzoom img{width:100%;height:min(67vh,60vw);object-fit:contain}#evzoom div{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:6px 0}#evzoom button{padding:8px}#evzoom a{text-align:center;font-size:15px}
@@ -35,3 +35,15 @@ body #luz>p:not(.tag){margin-top:0}
 .evfilm .wrap{min-width:0}
 @media(min-width:441px) and (max-width:900px){.evfilm:before{background:linear-gradient(90deg,#06142dea,#06142d75)}}
 .evsample{background:#edf4fd;padding:20px 24px;border-left:3px solid #1852bf;margin:0 0 25px}.evsample b{font:600 14px EvP,Arial;color:#1247a0}.evcases .evsample p:not(.evnote){margin:6px 0 0;max-width:85ch}
+
+/* El gesto se queda en el visor. Los márgenes mantienen el desplazamiento del documento. */
+.evcompare,.evcompare input,.compare,.compare input,#orbita,#gal3,#panorama,.turn,.vault canvas,.sky canvas,input[type=range]{touch-action:none!important;overscroll-behavior:contain;user-select:none;-webkit-user-select:none}
+html:has(dialog[open]){overflow:hidden;overscroll-behavior:none}
+.evtop{padding-block:clamp(38px,5vw,86px)}
+@media(max-width:790px){body .evtop h1{font-size:clamp(32px,9.3vw,54px)}body .evtop{gap:20px;padding:31px 0 34px}}
+
+.evprivacy{max-width:780px;padding:64px 0 80px;overflow-wrap:anywhere}
+.evprivacy h1,.evprivacy h2{font-family:EvP,Arial,sans-serif;line-height:1.16;letter-spacing:-.04em}
+.evprivacy h1{font-size:clamp(34px,4vw,60px)}
+.evprivacy section{margin:40px 0;scroll-margin-top:100px}
+.evprivacy p a{color:#144fc6}
